@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Nigeria Inflation Dashboard | Historical Analysis</title>
+    <link rel="stylesheet" href="style.css" />
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <link
+      href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;700&display=swap"
+      rel="stylesheet"
+    />
+  </head>
+  <body>
+    <div class="background-blobs">
+      <div class="blob blob-1"></div>
+      <div class="blob blob-2"></div>
+      <div class="blob blob-3"></div>
+    </div>
+
+    <main class="dashboard-container">
+      <header class="header">
+        <div class="header-content">
+          <h1>Nigeria <span class="accent">Inflation</span> Insights</h1>
+          <p class="subtitle">
+            Deep historical analysis and economic indicators (1960 - 2019)
+          </p>
+        </div>
+
+        <div class="header-filters">
+          <div class="filter-group compact">
+            <div class="select-wrapper small">
+              <select id="decade-filter">
+                <option value="all">Decade</option>
+                <!-- Options populated by JS -->
+              </select>
+              <i data-lucide="chevron-down" class="select-icon"></i>
+            </div>
+          </div>
+
+          <div class="filter-group compact">
+            <div class="range-inputs small">
+              <div class="select-wrapper small">
+                <select id="start-year">
+                  <!-- Options populated by JS -->
+                </select>
+                <i data-lucide="chevron-down" class="select-icon"></i>
+              </div>
+              <span class="range-separator">-</span>
+              <div class="select-wrapper small">
+                <select id="end-year">
+                  <!-- Options populated by JS -->
+                </select>
+                <i data-lucide="chevron-down" class="select-icon"></i>
+              </div>
+            </div>
+          </div>
+
+          <button id="reset-filters" class="reset-btn small-btn" title="Reset Filters">
+            <i data-lucide="rotate-ccw"></i>
+          </button>
+        </div>
+
+        <div class="last-updated" id="current-year">Data updated for 2019</div>
+      </header>
+
+      <!-- Key Metrics -->
+      <section class="metrics-grid">
+        <div class="metric-card glass">
+          <div class="metric-icon"><i data-lucide="trending-up"></i></div>
+          <div class="metric-info">
+            <span class="label">Average Inflation</span>
+            <h2 id="avg-inflation">15.8%</h2>
+          </div>
+        </div>
+        <div class="metric-card glass">
+          <div class="metric-icon peak">
+            <i data-lucide="alert-triangle"></i>
+          </div>
+          <div class="metric-info">
+            <span class="label">Historical Peak (1995)</span>
+            <h2 id="max-inflation">72.8%</h2>
+          </div>
+        </div>
+        <div class="metric-card glass">
+          <div class="metric-icon dip">
+            <i data-lucide="arrow-down-circle"></i>
+          </div>
+          <div class="metric-info">
+            <span class="label">Historical Low (1967)</span>
+            <h2 id="min-inflation">-3.7%</h2>
+          </div>
+        </div>
+        <div class="metric-card glass">
+          <div class="metric-icon"><i data-lucide="bar-chart-3"></i></div>
+          <div class="metric-info">
+            <span class="label">Volatility (SD)</span>
+            <h2 id="volatility">15.4%</h2>
+          </div>
+        </div>
+      </section>
+
+      <!-- Main Charts Area -->
+      <section class="charts-grid">
+        <div class="chart-container main-trend glass">
+          <h3>Historical Inflation Trend</h3>
+          <div class="canvas-wrapper">
+            <canvas id="mainTrendChart"></canvas>
+          </div>
+        </div>
+
+        <div class="chart-container glass">
+          <h3>Decade Performance Analysis</h3>
+          <div class="canvas-wrapper">
+            <canvas id="decadeChart"></canvas>
+          </div>
+        </div>
+
+        <div class="chart-container glass">
+          <h3>Year-over-Year Change</h3>
+          <div class="canvas-wrapper">
+            <canvas id="changeChart"></canvas>
+          </div>
+        </div>
+      </section>
+
+      <!-- Insights Section -->
+      <section class="insights-section glass">
+        <div class="insights-header">
+          <i data-lucide="lightbulb" class="accent"></i>
+          <h3>Key Economic Insights</h3>
+        </div>
+        <div class="insights-content" id="insights-list">
+          <div class="insight-item">
+            <strong>Hyperinflationary Period (1988-1996):</strong> Nigeria
+            experienced extreme price instability, peaking at 72.8% in 1995.
+          </div>
+          <div class="insight-item">
+            <strong>Decade of Stability (1960s):</strong> The post-independence
+            era was marked by very low inflation, averaging only 3.5%.
+          </div>
+          <div class="insight-item">
+            <strong>Economic Deflation (1967):</strong> A rare instance of
+            deflation (-3.7%) occurred during the civil war period, likely due
+            to massive shifts in consumption and trade.
+          </div>
+          <div class="insight-item">
+            <strong>Modern Era (2000s-Present):</strong> Inflation has remained
+            relatively high but stable, oscillating between 11% and 15%.
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="footer">
+      <p>
+        &copy; 2025 Economic Analysis Dashboard | Data sourced from Inflation
+        Rate in Nigeria.xlsx
+      </p>
+    </footer>
+
+    <script src="data.js"></script>
+    <script src="script.js"></script>
+    <script>
+      lucide.createIcons();
+    </script>
+  </body>
+</html>
