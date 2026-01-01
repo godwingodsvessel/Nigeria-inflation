@@ -148,8 +148,10 @@ This project is licensed under the MIT License. See the LICENSE file for details
 
 ## Contact
 
-For inquiries or collaborations, contact [Your Name] at [your.email@example.com].
-
+For questions or feedback, please contact:
+- **Name**: Godwin Akachukwu
+- **Email**: ggodsvessel@gmail.com
+- **LinkedIn**: [linkedin.com/in/godwingodsvessel](www.linkedin.com/in/godwingodsvessel)
 ---
 
 *Developed for advanced economic analysis and professional presentation.*
